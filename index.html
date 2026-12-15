@@ -2368,7 +2368,7 @@
         function bucketOf(sku) {
             const s = String(sku || '').toUpperCase().trim();
             if (/^\d/.test(s)) return 'Articles';
-            if (/\bMIX\b/.test(s)) return 'Mix';
+            if (/\b(MIX|CHILAD)\b/.test(s)) return 'Mix'; // Chilad stock is reported under Mix
             const name = s.replace(/\b(LADIES|MENS?)\b/g, '').replace(/\b\d+X\d+\b/g, '').replace(/\s+/g, ' ').trim();
             return name ? name.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) : 'Unnumbered';
         }
@@ -2382,6 +2382,7 @@
         function typeOf(row) {
             const n = cleanName(row);
             if (isSixPocket(row)) return '6 Pocket';
+            if (/\bCHILAD\b/.test(n + ' ' + String(row['SKU Code'] || '').toUpperCase())) return 'Mix'; // no separate Chilad type
             if (!n) return 'No item name';
             if (/^NARROW\b/.test(n)) return 'Narrow';
             if (/^ST\w*\s+FI[TR]\b/.test(n)) return 'Straight Fit';
