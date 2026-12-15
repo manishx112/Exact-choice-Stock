@@ -2356,9 +2356,9 @@
             return /^NARROW\b/.test(String(row['Item Name'] || '').toUpperCase().trim());
         }
 
-        // 6 Pocket = "6 POCKET" (also 6POCKET / 6-POCKET / 6 POCKETS) in the SKU Code or the Item Name
+        // 6 Pocket = "6 POCKET" (also 6POCKET / 6-POCKET / 6 POCKETS / typo 6 POCKT) in the SKU Code or the Item Name
         function isSixPocket(row) {
-            const re = /\b6\s*-?\s*POCKETS?\b/;
+            const re = /\b6\s*-?\s*POCKE?TS?\b/;
             return re.test(String(row['SKU Code'] || '').toUpperCase()) ||
                 re.test(String(row['Item Name'] || '').toUpperCase());
         }
