@@ -2352,16 +2352,19 @@
         // Narrow = Item Name starting with NARROW (also "NARROW OD WITH SCRATCH DESIGN"),
         // whether or not the SKU has an article number
         function isNarrow(row) {
-            if (isChilad(row)) return false; // Chilad SKUs say NARROW in the sheet but are reported apart
+            if (isSixPocket(row)) return false; // 6 Pocket is reported as its own type, even if the item name says NARROW
             return /^NARROW\b/.test(String(row['Item Name'] || '').toUpperCase().trim());
         }
 
-        function isChilad(row) {
-            return /\bCHILAD\b/.test(String(row['SKU Code'] || '').toUpperCase());
+        // 6 Pocket = "6 POCKET" (also 6POCKET / 6-POCKET / 6 POCKETS) in the SKU Code or the Item Name
+        function isSixPocket(row) {
+            const re = /\b6\s*-?\s*POCKETS?\b/;
+            return re.test(String(row['SKU Code'] || '').toUpperCase()) ||
+                re.test(String(row['Item Name'] || '').toUpperCase());
         }
 
         // Report line: numbered articles together, and each kind of unnumbered
-        // stock (Mix, Alter, Chilad, Samples…) on its own line
+        // stock (Mix, Alter, Samples…) on its own line
         function bucketOf(sku) {
             const s = String(sku || '').toUpperCase().trim();
             if (/^\d/.test(s)) return 'Articles';
@@ -2378,7 +2381,7 @@
 
         function typeOf(row) {
             const n = cleanName(row);
-            if (isChilad(row)) return 'Chilad';
+            if (isSixPocket(row)) return '6 Pocket';
             if (!n) return 'No item name';
             if (/^NARROW\b/.test(n)) return 'Narrow';
             if (/^ST\w*\s+FI[TR]\b/.test(n)) return 'Straight Fit';
